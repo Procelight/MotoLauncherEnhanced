@@ -1,258 +1,97 @@
-![HEAD](https://socialify.git.ci/Mahmud0808/PixelLauncherEnhanced/image?description=1&font=Jost&forks=1&issues=1&logo=https%3A%2F%2Fi.postimg.cc%2FL4c2ZS1x%2FPLEnhanced.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto)
+"Moto Launcher Enhanced" (https://socialify.git.ci/Procelight/MotoLauncherEnhanced/image?description=1&font=Jost&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FProcelight%2FMotoLauncherEnhanced%2Fmaster%2Ficon.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto)
 
 <p align="center">
-Pixel Launcher Enhanced is an Xposed module designed to unlock a variety of exciting features for your launcher. Even though the name suggests it's for Pixel Launcher, it also fully supports Launcher3. From customizing the look to adding more functionality, this module enhances your launcher experience with minimal effort.
-</p>
-<br>
-<p align="center">
-  <a href="https://github.com/Mahmud0808/PixelLauncherEnhanced/releases"><img src="https://img.shields.io/github/downloads/Mahmud0808/PixelLauncherEnhanced/total?color=%233DDC84&logo=android&logoColor=%23fff&style=for-the-badge" alt="Downloads"></a>
-  <a href="https://github.com/Mahmud0808/PixelLauncherEnhanced"><img alt="Repo Size" src="https://img.shields.io/github/repo-size/Mahmud0808/PixelLauncherEnhanced?style=for-the-badge"></a>
-  <a href="https://t.me/DrDsProjects"><img src="https://img.shields.io/badge/Telegram-5K+-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
-  <br><br>
-  <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://github.com/Mahmud0808/Iconify/blob/beta/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
-</p>
+  <img src="https://raw.githubusercontent.com/Procelight/MotoLauncherEnhanced/master/icon.png" width="120" alt="Moto Launcher Enhanced Logo">
+</p><h1 align="center">Moto Launcher Enhanced</h1><p align="center">
+  <b>Enhance your Motorola launcher experience.</b>
+</p><p align="center">
+  A powerful Xposed module designed to unlock additional customization, visual enhancements and advanced functionality in Motorola Launcher.
+</p><p align="center">
+  <a href="https://github.com/Procelight/MotoLauncherEnhanced/releases">
+    <img src="https://img.shields.io/github/downloads/Procelight/MotoLauncherEnhanced/total?style=for-the-badge&logo=android&color=3DDC84" alt="Downloads">
+  </a>
+  <a href="https://github.com/Procelight/MotoLauncherEnhanced">
+    <img src="https://img.shields.io/github/repo-size/Procelight/MotoLauncherEnhanced?style=for-the-badge" alt="Repository Size">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/Procelight/MotoLauncherEnhanced?style=for-the-badge" alt="License">
+  </a>
+</p>---
 
-# 🌟 Feature List
+About
 
-> ✅ Fully supported
-> ⚠️ Partially supported
-> 🚫 Not supported
+Moto Launcher Enhanced (MLE) is an Xposed-based customization project inspired by Pixel Launcher Enhanced.
 
-<details>
-<summary>Home screen</summary>
+It aims to bring additional launcher controls, personalization options and advanced functionality to Motorola Launcher without replacing the original launcher experience.
 
-| Feature                                    | Pixel Launcher | Launcher3 Launcher |
-|--------------------------------------------|:--------------:|:------------------:|
-| Homescreen columns and rows                |       ✅        |         ✅          |
-| Icon labels on desktop                     |       ✅        |         ✅          |
-| Page transitions                           |       ✅        |         ✅          |
-| Endless page scrolling                     |       ✅        |         ✅          |
-| Hide At A Glance                           |       ✅        |         ✅          |
-| At A Glance frosted and liquid glass       |       ✅        |         🚫          |
-| App menu frosted and liquid glass          |       ✅        |         ✅          |
-| Home options menu frosted and liquid glass |       ✅        |         ✅          |
-| Lock layout                                |       ✅        |         ✅          |
-| Toggle layout lock from homescreen popup   |       ✅        |         ✅          |
-| Wallpaper zooming                          |       ✅        |         ✅          |
-| Unlock animation                           |       ✅        |         ✅          |
-| Hide statusbar                             |       ✅        |         ✅          |
-| Hide top shadow                            |       ✅        |         ✅          |
-| Dark statusbar icon                        |       ✅        |         ✅          |
-| Hide page indicator                        |       ✅        |         ✅          |
-| Dark page indicator                        |       ✅        |         ✅          |
+The project focuses on:
 
-</details>
+- Home screen customization
+- Dock and folder personalization
+- App drawer enhancements
+- Icon customization
+- Gesture controls
+- Recent apps enhancements
+- Backup and restore
+- Advanced launcher settings
 
-<details>
-<summary>Dock</summary>
+Features
 
-| Feature                              | Pixel Launcher | Launcher3 Launcher |
-|--------------------------------------|:--------------:|:------------------:|
-| Disable dock                         |       ✅        |         ✅          |
-| Hide desktop search bar              |       ✅        |         ✅          |
-| Search bar above dock icons          |       ✅        |         ✅          |
-| Search pill above dock               |       ✅        |         ✅          |
-| Search pill frosted and liquid glass |       ✅        |         ✅          |
-| Dock frosted and liquid glass        |       ✅        |         ✅          |
-| Dock tint color                      |       ✅        |         ✅          |
-| Floating or attached dock            |       ✅        |         ✅          |
-| Dock margin, padding and corner      |       ✅        |         ✅          |
-| Dock top and bottom spacing          |       ✅        |         ✅          |
-| Search bar frosted and liquid glass  |       ✅        |         🚫          |
+Explore the available customization categories:
 
-</details>
+- Home Screen
+- Dock
+- Folders
+- Widgets
+- App Drawer
+- Icons
+- Gestures
+- Recents
+- Backup & Restore
+- Advanced Settings
 
-<details>
-<summary>Folders</summary>
+Feature availability depends on the installed launcher version and Android compatibility.
 
-| Feature                         | Pixel Launcher | Launcher3 Launcher |
-|---------------------------------|:--------------:|:------------------:|
-| Folder columns and rows         |       ✅        |         ✅          |
-| Tap folder to open first app    |       ✅        |         ✅          |
-| Folder cover mode               |       ✅        |         ✅          |
-| Resizable folders               |       ✅        |         ✅          |
-| Folder frosted and liquid glass |       ✅        |         ✅          |
-| Folder background tint          |       ✅        |         ✅          |
+Requirements
 
-</details>
+- Android 12 or newer.
+- Compatible Motorola Launcher installation.
+- LSPosed or another compatible Xposed implementation.
+- Root access for features that require privileged operations.
 
-<details>
-<summary>Widgets</summary>
+Installation
 
-| Feature                         | Pixel Launcher | Launcher3 Launcher |
-|---------------------------------|:--------------:|:------------------:|
-| Free widget resizing            |       ✅        |         ✅          |
-| Widget frosted and liquid glass |       ✅        |         ✅          |
-| Remove widget backgrounds       |       ✅        |         ✅          |
+1. Download the latest Moto Launcher Enhanced APK from "Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases).
+2. Install the APK.
+3. Open your Xposed manager.
+4. Enable Moto Launcher Enhanced.
+5. Select the supported launcher process, if required.
+6. Restart the launcher.
+7. Open the module and configure the available features.
 
-</details>
+Updates
 
-<details>
-<summary>App drawer</summary>
+Updates are published through GitHub Releases.
 
-| Feature                                  | Pixel Launcher | Launcher3 Launcher |
-|------------------------------------------|:--------------:|:------------------:|
-| App drawer columns                       |       ✅        |         ✅          |
-| Row height multiplier                    |       ✅        |         ✅          |
-| Icon labels in app drawer                |       ✅        |         ✅          |
-| Show long app names                      |       ✅        |         ✅          |
-| Hide apps from app drawer                |       ✅        |         ✅          |
-| Search hidden apps                       |       ✅        |         ✅          |
-| Toggle hidden apps from homescreen popup |       ✅        |         ✅          |
-| App drawer background opacity            |       ✅        |         ✅          |
-| Hide scrollbar                           |       ✅        |         ✅          |
-| Hide drag handle                         |       ✅        |         ✅          |
-| Scroll fade                              |       ✅        |         ✅          |
-| Toggle app search bar                    |       ✅        |         ✅          |
-| App search bar frosted and liquid glass  |       ✅        |         ✅          |
-| Quick launch                             |       ✅        |         ✅          |
-| App drawer tabs                          |       ✅        |         ✅          |
-| Tabs at the bottom                       |       ✅        |         ✅          |
-| Edit apps in built-in tabs               |       ✅        |         ✅          |
-| App drawer folders                       |       ✅        |         ✅          |
-| Smart app grouping                       |       ✅        |         ✅          |
-| Disable app drawer                       |       ✅        |         ✅          |
-| Swipe up action without app drawer       |       ✅        |         ✅          |
-| Icon arrangement and auto fill           |       ✅        |         ✅          |
+1. Open the module.
+2. Select Check for updates.
+3. Download the available release.
+4. Install the updated APK.
 
-</details>
+Compatibility
 
-<details>
-<summary>Icons</summary>
+Compatibility depends on the Motorola Launcher package, launcher version, Android version and available system APIs.
 
-| Feature                             | Pixel Launcher | Launcher3 Launcher |
-|-------------------------------------|:--------------:|:------------------:|
-| Icon packs with fallback order      |       ✅        |         ✅          |
-| Themed icon packs                   |       ✅        |         ✅          |
-| Per-app icons                       |       ✅        |         ✅          |
-| Per-app themed icons                |       ✅        |         ✅          |
-| Separate home screen icons          |       ✅        |         ✅          |
-| Rename apps and shortcuts           |       ✅        |         ✅          |
-| Home screen shortcut icons          |       ✅        |         ✅          |
-| Refresh icons on theme change       |       ✅        |         ✅          |
-| Custom icon shape                   |       ✅        |         ✅          |
-| Icon size                           |       ✅        |         ✅          |
-| Text size                           |       ✅        |         ✅          |
-| Remove shortcut icon badge          |       ✅        |         ✅          |
-| Themed icons                        |       ✅        |         ✅          |
-| Themed icons in app drawer          |       ✅        |         ✅          |
-| Force themed icons                  |       ✅        |         ✅          |
-| Frosted and liquid glass icons      |       ✅        |         ✅          |
-| Custom themed icon color            |       ✅        |         ✅          |
-| Notification dot count              |       ✅        |         ✅          |
-| Sender picture in notification dots |       ✅        |         ✅          |
-| Hide notification dots per app      |       ✅        |         ✅          |
-| Edit app in app popup               |       ✅        |         ✅          |
-| Kill app in app popup               |       ✅        |         ✅          |
-| Uninstall in app popup              |       ✅        |         ✅          |
+Not every feature is guaranteed to work on every device or ROM.
 
-</details>
+Credits
 
-<details>
-<summary>Gestures</summary>
+- Procelight — Project development and maintenance.
+- Tech Prinslit — Project identity and presentation.
+- DrDisagree — Original Pixel Launcher Enhanced project and upstream development.
 
-| Feature                        | Pixel Launcher | Launcher3 Launcher |
-|--------------------------------|:--------------:|:------------------:|
-| Double tap actions             |       ✅        |         ✅          |
-| Pinch in and out actions       |       ✅        |         ✅          |
-| Icon swipe up and down actions |       ✅        |         ✅          |
-| Hide gesture indicator         |       ✅        |         ✅          |
-| Hide navigation bar space      |       ✅        |         ✅          |
-| Keep gesture indicator fixed   |       ✅        |         ✅          |
+License
 
-</details>
+This project is distributed under the GNU General Public License v3.0 (GPL-3.0).
 
-<details>
-<summary>Recents</summary>
-
-| Feature                     | Pixel Launcher | Launcher3 Launcher |
-|-----------------------------|:--------------:|:------------------:|
-| Recents styles              |       ✅        |         ✅          |
-| Clear all button            |       ✅        |         ✅          |
-| Fixed button width          |       ✅        |         ✅          |
-| Remove screenshot button    |       ✅        |         ✅          |
-| Disable selection           |       ✅        |         🚫          |
-| Memory info in recents      |       ✅        |         ✅          |
-| Include ZRAM in memory info |       ✅        |         ✅          |
-| Memory info background      |       ✅        |         ✅          |
-| Recents background opacity  |       ✅        |         ✅          |
-| Kill app in recents         |       ✅        |         ✅          |
-| Uninstall in recents        |       ✅        |         ✅          |
-| Lock apps in recents        |       ✅        |         ✅          |
-| Disable recents live tile   |       ✅        |         ✅          |
-| Freeform mode gesture       |       ✅        |         ✅          |
-
-</details>
-
-<details>
-<summary>Backup & restore</summary>
-
-| Feature                    | Pixel Launcher | Launcher3 Launcher |
-|----------------------------|:--------------:|:------------------:|
-| Back up home screen layout |       ✅        |         ✅          |
-| Restore home screen layout |       ✅        |         ✅          |
-| Back up app drawer layout  |       ✅        |         ✅          |
-| Restore app drawer layout  |       ✅        |         ✅          |
-| Back up settings           |       ✅        |         ✅          |
-| Restore settings           |       ✅        |         ✅          |
-
-</details>
-
-<details>
-<summary>Advanced</summary>
-
-| Feature                                  | Pixel Launcher | Launcher3 Launcher |
-|------------------------------------------|:--------------:|:------------------:|
-| Prevent wallpaper dimming caused restart |       ✅        |         ✅          |
-| Prioritize performance                   |       ✅        |         ✅          |
-| Solid backgrounds in battery saver       |       ✅        |         ✅          |
-| Disable app launch blur                  |       ✅        |         ✅          |
-| Developer options                        |       ✅        |         🚫          |
-| Show entry in launcher settings          |       ✅        |         ✅          |
-| Show entry in homescreen popup           |       ✅        |         ✅          |
-| Debug report                             |       ✅        |         ✅          |
-
-</details>
-
-# 🛠 Requirements
-
-- **Root access:** A few features require root to function properly.
-
-- **Xposed Framework:** Make sure you have the Xposed framework installed.
-
-- **Android version:** Android 12 or newer is required.
-
-# 🔧 Installation
-
-1. Download and install [Pixel Launcher Enhanced APK](https://github.com/Mahmud0808/PixelLauncherEnhanced/releases).
-
-2. Grant root access for Pixel Launcher Enhanced app.
-
-3. Enable the module from Xposed manager application.
-
-4. Force close your launcher.
-
-5. Enjoy your new launcher features! 🎉
-
-# 📝 Notes
-
-This module is only compatible with devices using the following launcher packages:
-
-- Pixel Launcher `(com.google.android.apps.nexuslauncher)`
-
-- Launcher3 Launcher `(com.android.launcher3)`
-
-Root access is a requirement for the following features:
-
-- Home screen gesture actions that turn off the screen, open the notifications, quick settings, recent apps or assistant, or take a screenshot
-
-- Kill app
-
-- Home screen layout backup and restore
-
-- Restart launcher
-
-# 🌍 Translations
-
-Want to help translate Pixel Launcher Enhanced into your language? You can contribute translations on
-our [Crowdin platform](https://crowdin.com/project/pixellauncher-enhanced).
+See "LICENSE" (LICENSE) for details.
