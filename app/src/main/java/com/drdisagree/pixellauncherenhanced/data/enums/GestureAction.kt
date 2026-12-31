@@ -11,7 +11,8 @@ enum class GestureAction(val value: String) {
     FLASHLIGHT("flashlight"),
     ASSISTANT("assistant"),
     OPEN_APP("open_app"),
-    OPEN_SHORTCUT("open_shortcut");
+    OPEN_SHORTCUT("open_shortcut"),
+    PRIVATE_SPACE("private_space");
 
     companion object {
         fun fromValue(value: String?): GestureAction =

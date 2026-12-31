@@ -822,4 +822,6 @@
     <string name="smart_drawer_box_size_title">Box size</string>
     <string name="smart_drawer_box_icon_size_title">Box icon size</string>
 
+    <string name="notification_dot_style_title">Badge style</string>
+    <string name="gesture_action_private_space">Lock or unlock Private Space</string>
 </resources>

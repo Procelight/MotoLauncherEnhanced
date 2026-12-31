@@ -6,13 +6,13 @@
     <color name="textColorInverse">@color/black</color>
     <color name="warning">#FFA726</color>
 
-    <color name="md_theme_primary">#AAC7FF</color>
-    <color name="md_theme_onPrimary">#0A305F</color>
-    <color name="md_theme_primaryContainer">#284777</color>
-    <color name="md_theme_onPrimaryContainer">#D6E3FF</color>
+    <color name="md_theme_primary">#C6BCFF</color>
+    <color name="md_theme_onPrimary">#2B1780</color>
+    <color name="md_theme_primaryContainer">#43309E</color>
+    <color name="md_theme_onPrimaryContainer">#E5DEFF</color>
     <color name="md_theme_secondary">#BEC6DC</color>
     <color name="md_theme_onSecondary">#283141</color>
-    <color name="md_theme_secondaryContainer">#3E4759</color>
+    <color name="md_theme_secondaryContainer">#3F3B63</color>
     <color name="md_theme_onSecondaryContainer">#DAE2F9</color>
     <color name="md_theme_tertiary">#DDBCE0</color>
     <color name="md_theme_onTertiary">#3F2844</color>
@@ -22,9 +22,9 @@
     <color name="md_theme_onError">#690005</color>
     <color name="md_theme_errorContainer">#93000A</color>
     <color name="md_theme_onErrorContainer">#FFDAD6</color>
-    <color name="md_theme_background">#111318</color>
+    <color name="md_theme_background">#100D1F</color>
     <color name="md_theme_onBackground">#E2E2E9</color>
-    <color name="md_theme_surface">#111318</color>
+    <color name="md_theme_surface">#100D1F</color>
     <color name="md_theme_onSurface">#E2E2E9</color>
     <color name="md_theme_surfaceVariant">#44474E</color>
     <color name="md_theme_onSurfaceVariant">#C4C6D0</color>
@@ -49,9 +49,9 @@
     <color name="md_theme_surfaceDim">#111318</color>
     <color name="md_theme_surfaceBright">#37393E</color>
     <color name="md_theme_surfaceContainerLowest">#0C0E13</color>
-    <color name="md_theme_surfaceContainerLow">#191C20</color>
-    <color name="md_theme_surfaceContainer">#1D2024</color>
-    <color name="md_theme_surfaceContainerHigh">#282A2F</color>
+    <color name="md_theme_surfaceContainerLow">#17132B</color>
+    <color name="md_theme_surfaceContainer">#1C1833</color>
+    <color name="md_theme_surfaceContainerHigh">#272241</color>
     <color name="md_theme_surfaceContainerHighest">#33353A</color>
     <color name="md_theme_primary_mediumContrast">#CDDDFF</color>
     <color name="md_theme_onPrimary_mediumContrast">#002551</color>

@@ -164,11 +164,14 @@
         android:title="@string/section_notification_dots_title"
         app:iconSpaceReserved="false">
 
-        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
-            android:defaultValue="false"
-            android:key="xposed_notificationdotcount"
-            android:summary="@string/notification_dot_count_desc"
-            android:title="@string/notification_dot_count_title"
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.ListPreference
+            android:defaultValue="dot"
+            android:dialogTitle="@string/notification_dot_style_title"
+            android:entries="@array/notification_dot_style_str"
+            android:entryValues="@array/notification_dot_style_value"
+            android:key="xposed_notificationdotstyle"
+            android:summary="%s"
+            android:title="@string/notification_dot_style_title"
             app:iconSpaceReserved="false" />
 
         <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference

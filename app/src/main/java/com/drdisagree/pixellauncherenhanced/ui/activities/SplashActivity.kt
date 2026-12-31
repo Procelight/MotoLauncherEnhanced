@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.google.android.material.color.DynamicColors
 import com.drdisagree.pixellauncherenhanced.utils.RootShell
 
 @SuppressLint("CustomSplashScreen")
@@ -32,7 +31,6 @@ class SplashActivity : AppCompatActivity() {
         val splashScreen: SplashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         splashScreen.setKeepOnScreenCondition { keepShowing }
-        DynamicColors.applyToActivitiesIfAvailable(application)
         Thread(runner).start()
     }
 

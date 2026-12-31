@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.pm.LauncherApps
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
+import android.graphics.BlurMaskFilter
+import android.graphics.RectF
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
@@ -25,7 +27,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NOTIFICATION_DOT_AVATAR
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NOTIFICATION_DOT_BLOCK_LIST
 import com.drdisagree.pixellauncherenhanced.data.common.Constants.NOTIFICATION_DOT_BLOCK_LIST_ENABLED
-import com.drdisagree.pixellauncherenhanced.data.common.Constants.NOTIFICATION_DOT_COUNT
 import com.drdisagree.pixellauncherenhanced.xposed.core.ModPack
 import com.drdisagree.pixellauncherenhanced.xposed.mods.LauncherUtils.Companion.reloadLauncher
 import com.drdisagree.pixellauncherenhanced.xposed.hook.findClass
@@ -38,6 +39,7 @@ import com.drdisagree.pixellauncherenhanced.xposed.core.LoadedPackage
 import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import com.drdisagree.pixellauncherenhanced.data.common.Constants.NOTIFICATION_DOT_STYLE
 import kotlin.math.max
 import kotlin.math.min
 
@@ -48,6 +50,8 @@ class NotificationDots(context: Context) : ModPack(context) {
     private var blockList: Set<String> = emptySet()
     private val pendingCount = ThreadLocal<Int?>()
     private var showAvatar = false
+    private var style = "dot"
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.style = Paint.Style.STROKE }
     private val avatars = ConcurrentHashMap<String, Avatar>()
     private val pendingAvatar = ThreadLocal<Avatar?>()
     private val avatarExecutor = Executors.newSingleThreadExecutor()
@@ -63,7 +67,8 @@ class NotificationDots(context: Context) : ModPack(context) {
 
     override fun updatePrefs(vararg key: String) {
         Xprefs.apply {
-            showCount = getBoolean(NOTIFICATION_DOT_COUNT, false)
+                        style = getString(NOTIFICATION_DOT_STYLE, "circle") ?: "dot"
+            showCount = style == "number"
             showAvatar = getBoolean(NOTIFICATION_DOT_AVATAR, false)
             blockListEnabled = getBoolean(NOTIFICATION_DOT_BLOCK_LIST_ENABLED, false)
             blockList = getStringSet(NOTIFICATION_DOT_BLOCK_LIST, emptySet()).orEmpty().toSet()
@@ -75,7 +80,7 @@ class NotificationDots(context: Context) : ModPack(context) {
                 reloadLauncher(mContext)
             }
 
-            NOTIFICATION_DOT_COUNT,
+            NOTIFICATION_DOT_STYLE,
             NOTIFICATION_DOT_BLOCK_LIST_ENABLED,
             NOTIFICATION_DOT_BLOCK_LIST -> reloadLauncher(mContext)
         }
@@ -162,6 +167,10 @@ class NotificationDots(context: Context) : ModPack(context) {
                         return@runBefore
                     }
                 }
+                if (style == "glow") {
+                    if (drawGlow(canvas, params)) param.result = null
+                    return@runBefore
+                }
                 val count = pendingCount.get()?.takeIf { it > 0 } ?: return@runBefore
                 if (drawCount(canvas, param.thisObject, params, count)) param.result = null
             }
@@ -195,6 +204,24 @@ class NotificationDots(context: Context) : ModPack(context) {
         canvas.drawText(text, 0f, -(textPaint.ascent() + textPaint.descent()) / 2f, textPaint)
         canvas.restore()
 
+        return true
+    }
+
+    private fun drawGlow(canvas: Canvas, params: Any): Boolean {
+        val bounds = params.getFieldSilently("iconBounds") as? Rect ?: return false
+        val scale = params.getFieldSilently("scale") as? Float ?: 1f
+        if (scale <= 0f) return true
+        val color = params.getAnyFieldSilently("mDotColor", "dotColor") as? Int ?: DEFAULT_DOT_COLOR
+        val width = bounds.width() * 0.07f
+        val corner = bounds.width() * 0.3f
+        glowPaint.color = color or 0xFF000000.toInt()
+        glowPaint.strokeWidth = width
+        glowPaint.maskFilter = BlurMaskFilter(width, BlurMaskFilter.Blur.NORMAL)
+        glowPaint.alpha = (255 * min(scale, 1f)).toInt()
+        canvas.drawRoundRect(RectF(bounds), corner, corner, glowPaint)
+        glowPaint.maskFilter = null
+        glowPaint.strokeWidth = width * 0.35f
+        canvas.drawRoundRect(RectF(bounds), corner, corner, glowPaint)
         return true
     }
 

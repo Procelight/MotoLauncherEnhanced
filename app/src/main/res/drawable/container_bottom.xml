@@ -7,8 +7,8 @@
             <corners
                 android:bottomLeftRadius="@dimen/ui_container_radius"
                 android:bottomRightRadius="@dimen/ui_container_radius"
-                android:topLeftRadius="6dp"
-                android:topRightRadius="6dp" />
+                android:topLeftRadius="10dp"
+                android:topRightRadius="10dp" />
         </shape>
     </item>
 </ripple>

@@ -105,6 +105,8 @@ object HomePreviewLoader {
     private fun capture(context: Context, width: Int, height: Int): HomePreview? {
         if (!RPrefs.getBoolean(XPOSED_HOOK_CHECK, false)) return null
         val authority = launcherAuthority() ?: return null
+        // Moto Launcher's preview renderer overlaps items, so keep the drawn layout.
+        if (isLauncher3) return null
 
         RootShell.init()
         if (!RootShell.isRootShell()) return null

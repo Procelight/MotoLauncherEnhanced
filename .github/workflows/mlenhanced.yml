@@ -6,7 +6,7 @@ on:
       version:
         description: 'New version number (higher than the installed one)'
         required: true
-        default: '2.1.6'
+        default: '2.1.7'
 
 permissions:
   contents: write

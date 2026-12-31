@@ -1,5 +1,8 @@
 package com.drdisagree.pixellauncherenhanced.xposed.mods
 
+import android.widget.Toast
+import android.os.UserManager
+import android.os.Build
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -554,7 +557,22 @@ class GestureMod(context: Context) : ModPack(context) {
             GestureAction.FLASHLIGHT -> toggleFlashlight()
             GestureAction.OPEN_APP -> openApp(app)
             GestureAction.OPEN_SHORTCUT -> openShortcut(app)
+            GestureAction.PRIVATE_SPACE -> togglePrivateSpace()
         }
+    }
+
+    private fun togglePrivateSpace() {
+        val done = runCatching {
+            if (Build.VERSION.SDK_INT < 35) return@runCatching false
+            val launcherApps = mContext.getSystemService(LauncherApps::class.java)!!
+            val userManager = mContext.getSystemService(UserManager::class.java)!!
+            val user = launcherApps.profiles.firstOrNull {
+                launcherApps.getLauncherUserInfo(it)?.userType == UserManager.USER_TYPE_PROFILE_PRIVATE
+            } ?: return@runCatching false
+            userManager.requestQuietModeEnabled(!userManager.isQuietModeEnabled(user), user)
+            true
+        }.getOrDefault(false)
+        if (!done) Toast.makeText(mContext, "Private Space is not available", Toast.LENGTH_SHORT).show()
     }
 
     private fun actionOf(gesture: HomeGesture) = actions[gesture] ?: GestureAction.NONE

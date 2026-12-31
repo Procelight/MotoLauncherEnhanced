@@ -33,6 +33,7 @@
         <item>@string/gesture_action_assistant</item>
         <item>@string/gesture_action_open_app</item>
         <item>@string/gesture_action_open_shortcut</item>
+        <item>@string/gesture_action_private_space</item>
     </string-array>
 
     <string-array name="gesture_action_value" translatable="false">
@@ -47,6 +48,7 @@
         <item>assistant</item>
         <item>open_app</item>
         <item>open_shortcut</item>
+        <item>private_space</item>
     </string-array>
 
     <string-array name="dock_blur_style_str" translatable="false">
@@ -141,4 +143,14 @@
         <item>zoom</item>
     </string-array>
 
+    <string-array name="notification_dot_style_str" translatable="false">
+        <item>Dot</item>
+        <item>Number</item>
+        <item>App icon glow</item>
+    </string-array>
+    <string-array name="notification_dot_style_value" translatable="false">
+        <item>dot</item>
+        <item>number</item>
+        <item>glow</item>
+    </string-array>
 </resources>
