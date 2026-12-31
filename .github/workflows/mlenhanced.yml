@@ -24,6 +24,39 @@ jobs:
           grep -q com.motorola.launcher3 $MAIN/res/values/arrays.xml
           grep -q com.motorola.launcher3 $MAIN/resources/META-INF/xposed/scope.list
 
+      - name: Rename app and change icon
+        run: |
+          RES=app/src/main/res
+          sed -i 's#>Pixel Launcher Enhanced<#>Moto Launcher Enhanced<#; s#>PLEnhanced<#>MLEnhanced<#' $RES/values/strings.xml
+          grep -q ">MLEnhanced<" $RES/values/strings.xml
+          rm -f $RES/drawable*/ic_launcher_{background,foreground,monochrome}.*
+          cat > $RES/drawable/ic_launcher_background.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108" xmlns:aapt="http://schemas.android.com/aapt">
+          <path android:pathData="M0,0h108v108h-108z">
+          <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108" android:startColor="#8B5CF6" android:endColor="#241654"/>
+          </aapt:attr>
+          </path>
+          </vector>
+          XML
+          cat > $RES/drawable/ic_launcher_foreground.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <path android:fillColor="#FFFFFF" android:pathData="M43,31h19a10,10 0 0 1 10,10v30a10,10 0 0 1 -10,10h-19a10,10 0 0 1 -10,-10v-30a10,10 0 0 1 10,-10z"/>
+          <path android:fillColor="#6D4AFF" android:pathData="M45,39h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6z"/>
+          <path android:fillColor="#22C7B8" android:pathData="M58,39h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z"/>
+          <path android:fillColor="#FF6B8A" android:pathData="M43,54h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z"/>
+          <path android:fillColor="#3D8BFF" android:pathData="M60,54h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6z"/>
+          <path android:fillColor="#C9C4E8" android:pathData="M42.5,71h20.0a2.5,2.5 0 0 1 2.5,2.5v0.0a2.5,2.5 0 0 1 -2.5,2.5h-20.0a2.5,2.5 0 0 1 -2.5,-2.5v-0.0a2.5,2.5 0 0 1 2.5,-2.5z"/>
+          <path android:fillColor="#FFC247" android:pathData="M61,33a11,11 0 1 0 22,0a11,11 0 1 0 -22,0z"/>
+          <path android:fillColor="#2A1B5E" android:pathData="M72,25Q72,33 80,33Q72,33 72,41Q72,33 64,33Q72,33 72,25z"/>
+          </vector>
+          XML
+          cat > $RES/drawable/ic_launcher_monochrome.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <path android:fillColor="#FFFFFF" android:pathData="M45,39h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6zM58,39h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4zM43,54h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4zM60,54h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6zM42.5,71h20.0a2.5,2.5 0 0 1 2.5,2.5v0.0a2.5,2.5 0 0 1 -2.5,2.5h-20.0a2.5,2.5 0 0 1 -2.5,-2.5v-0.0a2.5,2.5 0 0 1 2.5,-2.5zM72,23Q72,33 82,33Q72,33 72,43Q72,33 62,33Q72,33 72,23z"/>
+          </vector>
+          XML
+
       - name: Build
         run: chmod +x gradlew && ./gradlew assembleDebug
 
