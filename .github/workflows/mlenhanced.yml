@@ -34,16 +34,6 @@ jobs:
 
       - name: Rename app and change icon
         run: |
-          RES=app/src/main
-          sed -i 's/LAUNCHER3_PACKAGE = "com.android.launcher3"/LAUNCHER3_PACKAGE = "com.motorola.launcher3"/' $MAIN/java/com/drdisagree/pixellauncherenhanced/data/common/Constants.kt
-          sed -i 's#<item>com.android.launcher3</item>#<item>com.motorola.launcher3</item>#' $MAIN/res/values/arrays.xml
-          sed -i 's/^com\.android\.launcher3/com.motorola.launcher3/' $MAIN/resources/META-INF/xposed/scope.list
-          grep -q com.motorola.launcher3 $MAIN/java/com/drdisagree/pixellauncherenhanced/data/common/Constants.kt
-          grep -q com.motorola.launcher3 $MAIN/res/values/arrays.xml
-          grep -q com.motorola.launcher3 $MAIN/resources/META-INF/xposed/scope.list
-
-      - name: Rename app and change icon
-        run: |
           RES=app/src/main/res
           sed -i 's#>Pixel Launcher Enhanced<#>Moto Launcher Enhanced<#; s#>PLEnhanced<#>MLEnhanced<#' $RES/values/strings.xml
           grep -q ">MLEnhanced<" $RES/values/strings.xml
