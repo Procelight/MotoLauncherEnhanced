@@ -1,97 +1,113 @@
-![Moto Launcher Enhanced](https://socialify.git.ci/Procelight/MotoLauncherEnhanced/image?description=1&font=Jost&logo=https%3A%2F%2Fraw.githubusercontent.com%2FProcelight%2FMotoLauncherEnhanced%2Fmaster%2Fmlenhanced-icon.png&name=1&owner=1&pattern=Transparent&theme=Auto)
+<div align="center">
+  <img src="mlenhanced-icon.png" width="120" alt="Moto Launcher Enhanced">Moto Launcher Enhanced
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Procelight/MotoLauncherEnhanced/master/icon.png" width="120" alt="Moto Launcher Enhanced Logo">
-</p><h1 align="center">Moto Launcher Enhanced</h1><p align="center">
-  <b>Enhance your Motorola launcher experience.</b>
-</p><p align="center">
-  A powerful Xposed module designed to unlock additional customization, visual enhancements and advanced functionality in Motorola Launcher.
-</p><p align="center">
-  <a href="https://github.com/Procelight/MotoLauncherEnhanced/releases">
-    <img src="https://img.shields.io/github/downloads/Procelight/MotoLauncherEnhanced/total?style=for-the-badge&logo=android&color=3DDC84" alt="Downloads">
-  </a>
-  <a href="https://github.com/Procelight/MotoLauncherEnhanced">
-    <img src="https://img.shields.io/github/repo-size/Procelight/MotoLauncherEnhanced?style=for-the-badge" alt="Repository Size">
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Procelight/MotoLauncherEnhanced?style=for-the-badge" alt="License">
-  </a>
-</p>---
+Enhance your Motorola launcher experience.
+
+An Xposed-based customization project bringing additional features, visual enhancements and advanced controls to Motorola Launcher.
+
+  <br>"Android" (https://img.shields.io/badge/Android-12%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+"License" (https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)
+"Platform" (https://img.shields.io/badge/Platform-Motorola-555555?style=for-the-badge&logo=motorola)
+
+Developed by Procelight
+
+</div>---
 
 About
 
-Moto Launcher Enhanced (MLE) is an Xposed-based customization project inspired by Pixel Launcher Enhanced.
+Moto Launcher Enhanced (MLE) is an Xposed-based launcher customization project inspired by Pixel Launcher Enhanced.
 
-It aims to bring additional launcher controls, personalization options and advanced functionality to Motorola Launcher without replacing the original launcher experience.
+The project aims to extend the original Motorola Launcher experience with additional personalization, interface controls and advanced functionality.
 
-The project focuses on:
+MLE focuses on enhancing the existing launcher rather than replacing it with a different launcher application.
 
-- Home screen customization
-- Dock and folder personalization
-- App drawer enhancements
-- Icon customization
-- Gesture controls
-- Recent apps enhancements
-- Backup and restore
-- Advanced launcher settings
+Project goals
+
+- Extensive home screen customization.
+- Dock and folder personalization.
+- Improved app drawer controls.
+- Advanced icon customization.
+- Custom gesture actions.
+- Recent apps enhancements.
+- Home screen and settings backup.
+- Additional launcher preferences.
+- Visual and interface improvements.
 
 Features
 
-Explore the available customization categories:
+Explore the available customization categories.
 
-- Home Screen
-- Dock
-- Folders
-- Widgets
-- App Drawer
-- Icons
-- Gestures
-- Recents
-- Backup & Restore
-- Advanced Settings
+Category| Description
+Home Screen| Layout, grid and desktop customization
+Dock| Dock appearance, spacing and visibility
+Folders| Folder layout and personalization
+Widgets| Widget appearance and customization
+App Drawer| App drawer layout and controls
+Icons| Icon appearance and personalization
+Gestures| Custom launcher gesture actions
+Recents| Recent apps interface enhancements
+Backup & Restore| Launcher layout and settings management
+Advanced Settings| Additional launcher controls
 
-Feature availability depends on the installed launcher version and Android compatibility.
+«Feature availability depends on the installed Motorola Launcher version, Android version and system compatibility.»
 
 Requirements
 
-- Android 12 or newer.
 - Compatible Motorola Launcher installation.
+- Android version supported by the current build.
 - LSPosed or another compatible Xposed implementation.
-- Root access for features that require privileged operations.
+- Root access where required by the Xposed implementation or individual features.
 
 Installation
 
-1. Download the latest Moto Launcher Enhanced APK from "Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases).
+1. Download the Moto Launcher Enhanced APK from the "Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases) page when a release is available.
 2. Install the APK.
 3. Open your Xposed manager.
-4. Enable Moto Launcher Enhanced.
-5. Select the supported launcher process, if required.
-6. Restart the launcher.
-7. Open the module and configure the available features.
+4. Enable the Moto Launcher Enhanced module.
+5. Select the supported Motorola Launcher process, if required.
+6. Apply the changes and restart Motorola Launcher.
+7. Open Moto Launcher Enhanced and configure the available options.
 
 Updates
 
-Updates are published through GitHub Releases.
+Project updates and release announcements will be published through GitHub.
 
-1. Open the module.
-2. Select Check for updates.
-3. Download the available release.
-4. Install the updated APK.
+- Source code: "Repository" (https://github.com/Procelight/MotoLauncherEnhanced)
+- Releases: "Download releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases)
+- Issues: "Report a problem" (https://github.com/Procelight/MotoLauncherEnhanced/issues)
 
 Compatibility
 
-Compatibility depends on the Motorola Launcher package, launcher version, Android version and available system APIs.
+Compatibility depends on:
 
-Not every feature is guaranteed to work on every device or ROM.
+- Motorola Launcher package and version.
+- Android version and API level.
+- Xposed implementation.
+- Available Motorola framework components.
+- Device and ROM-specific system modifications.
+
+Some features may work differently or remain unavailable on certain devices.
 
 Credits
 
 - Procelight — Project development and maintenance.
 - Tech Prinslit — Project identity and presentation.
-- DrDisagree — Original Pixel Launcher Enhanced project and upstream development.
+- Mahmud0808 / DrDisagree — Original Pixel Launcher Enhanced project and upstream inspiration.
+
+This project is independently maintained and is not an official Motorola product.
 
 License
 
-This project is distributed under the GNU General Public License v3.0 (GPL-3.0).
+Moto Launcher Enhanced is distributed under the GNU General Public License v3.0 (GPL-3.0).
 
-See "LICENSE" (LICENSE) for details.
+See the "LICENSE" (LICENSE) file for the complete license terms.
+
+---
+
+<div align="center">Moto Launcher Enhanced
+
+Made by Procelight
+
+Enhancing the Motorola launcher experience.
+
+</div>
