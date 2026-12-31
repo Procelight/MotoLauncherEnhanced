@@ -1,4 +1,4 @@
-"Moto Launcher Enhanced" (https://socialify.git.ci/Procelight/MotoLauncherEnhanced/image?description=1&font=Jost&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FProcelight%2FMotoLauncherEnhanced%2Fmaster%2Ficon.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto)
+![Moto Launcher Enhanced](https://socialify.git.ci/Procelight/MotoLauncherEnhanced/image?description=1&font=Jost&logo=https%3A%2F%2Fraw.githubusercontent.com%2FProcelight%2FMotoLauncherEnhanced%2Fmaster%2Fmlenhanced-icon.png&name=1&owner=1&pattern=Transparent&theme=Auto)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Procelight/MotoLauncherEnhanced/master/icon.png" width="120" alt="Moto Launcher Enhanced Logo">
