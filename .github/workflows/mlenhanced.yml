@@ -34,6 +34,16 @@ jobs:
 
       - name: Rename app and change icon
         run: |
+          RES=app/src/main
+          sed -i 's/LAUNCHER3_PACKAGE = "com.android.launcher3"/LAUNCHER3_PACKAGE = "com.motorola.launcher3"/' $MAIN/java/com/drdisagree/pixellauncherenhanced/data/common/Constants.kt
+          sed -i 's#<item>com.android.launcher3</item>#<item>com.motorola.launcher3</item>#' $MAIN/res/values/arrays.xml
+          sed -i 's/^com\.android\.launcher3/com.motorola.launcher3/' $MAIN/resources/META-INF/xposed/scope.list
+          grep -q com.motorola.launcher3 $MAIN/java/com/drdisagree/pixellauncherenhanced/data/common/Constants.kt
+          grep -q com.motorola.launcher3 $MAIN/res/values/arrays.xml
+          grep -q com.motorola.launcher3 $MAIN/resources/META-INF/xposed/scope.list
+
+      - name: Rename app and change icon
+        run: |
           RES=app/src/main/res
           sed -i 's#>Pixel Launcher Enhanced<#>Moto Launcher Enhanced<#; s#>PLEnhanced<#>MLEnhanced<#' $RES/values/strings.xml
           grep -q ">MLEnhanced<" $RES/values/strings.xml
@@ -59,4 +69,123 @@ jobs:
           <path android:fillColor="#2A1B5E" android:pathData="M72,25Q72,33 80,33Q72,33 72,41Q72,33 64,33Q72,33 72,25z"/>
           </vector>
           XML
-          cat
+          cat > $RES/drawable/ic_launcher_monochrome.xml <<'XML'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <path android:fillColor="#FFFFFF" android:pathData="M45,39h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6zM58,39h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4zM43,54h4a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-4a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4zM60,54h0a6,6 0 0 1 6,6v0a6,6 0 0 1 -6,6h-0a6,6 0 0 1 -6,-6v-0a6,6 0 0 1 6,-6zM42.5,71h20.0a2.5,2.5 0 0 1 2.5,2.5v0.0a2.5,2.5 0 0 1 -2.5,2.5h-20.0a2.5,2.5 0 0 1 -2.5,-2.5v-0.0a2.5,2.5 0 0 1 2.5,-2.5zM72,23Q72,33 82,33Q72,33 72,43Q72,33 62,33Q72,33 72,23z"/>
+          </vector>
+          XML
+
+      - name: Credits, links, updates and version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          cat > "$RUNNER_TEMP/brand.py" <<'PY'
+          import os, re
+          M = 'app/src/main/'
+          J = M + 'java/com/drdisagree/pixellauncherenhanced/'
+          REPO = 'Procelight/MotoLauncherEnhanced'
+          YT = 'https://youtube.com/@techprinslit'
+
+          def edit(path, old, new):
+              text = open(path).read()
+              assert old in text, f'{old!r} not found in {path}'
+              open(path, 'w').write(text.replace(old, new))
+
+          upd = J + 'utils/UpdateManager.kt'
+          edit(upd, 'Mahmud0808/PixelLauncherEnhanced', REPO)
+          edit(upd, 'https://t.me/DrDsProjectsChat/267103', f'https://github.com/{REPO}/actions')
+
+          about = J + 'ui/fragments/About.kt'
+          edit(about, 'https://t.me/DrDsProjectsChat', f'https://github.com/{REPO}/issues')
+          edit(about, 'https://t.me/DrDsProjects', YT)
+          edit(about, 'https://github.com/Mahmud0808/PixelLauncherEnhanced', f'https://github.com/{REPO}')
+          edit(about, 'https://github.com/Mahmud0808"', 'https://github.com/Procelight"')
+          edit(about, 'https://buymeacoffee.com/drdisagree', YT)
+          edit(about, 'binding.updatesCard.setOnClickListener',
+               'binding.originalDev.setOnClickListener { openUrl("https://github.com/Mahmud0808/PixelLauncherEnhanced") }\n        binding.updatesCard.setOnClickListener')
+
+          strings = M + 'res/values/strings.xml'
+          for name, value in [('dev_name', 'Procelight'), ('dev_bio', 'Tech Prinslit'),
+                              ('buymeacoffee_title', 'Tech Prinslit on YouTube'),
+                              ('buymeacoffee_desc', 'Watch the videos and subscribe')]:
+              text = open(strings).read()
+              text, n = re.subn(rf'(<string name="{name}"[^>]*>)[^<]*(</string>)', rf'\g<1>{value}\g<2>', text)
+              assert n == 1, name
+              open(strings, 'w').write(text)
+
+          layout = M + 'res/layout/fragment_about.xml'
+          edit(layout, '@drawable/img_drdisagree', '@mipmap/ic_launcher')
+          text = open(layout).read()
+          at = text.index('android:id="@+id/buymeacoffee"')
+          at = text.rindex('<LinearLayout', 0, at)
+          small = '''<TextView
+                        android:id="@+id/originalDev"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:text="Based on Pixel Launcher Enhanced by DrDisagree (GPL-3.0)"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="12sp" />
+
+                    '''
+          open(layout, 'w').write(text[:at] + small + text[at:])
+
+          gradle = 'app/build.gradle.kts'
+          edit(gradle, 'versionName = "2.1.4"', f'versionName = "{os.environ["VERSION"]}"')
+          edit(gradle, 'versionCode = 12', f'versionCode = {12 + int(os.environ["GITHUB_RUN_NUMBER"])}')
+          edit(gradle, 'PLEnhanced v', 'MLEnhanced_v')
+
+          # Change package name (applicationId) without breaking namespace/imports
+          text = open(gradle).read()
+          text, n = re.subn(
+              r'applicationId\s*=\s*"com\.drdisagree\.pixellauncherenhanced"',
+              'applicationId = "com.procelight.motolauncherenhanced"',
+              text
+          )
+          assert n == 1, 'applicationId not found in app/build.gradle.kts'
+          open(gradle, 'w').write(text)
+
+          # Update any hardcoded manifest provider authorities so it won't conflict with PLE
+          manifest = M + 'AndroidManifest.xml'
+          mtext = open(manifest).read()
+          open(manifest, 'w').write(
+              mtext.replace('com.drdisagree.pixellauncherenhanced.provider', 'com.procelight.motolauncherenhanced.provider')
+          )
+          PY
+          python3 "$RUNNER_TEMP/brand.py"
+
+      - name: Use my signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "Add the KEYSTORE_B64 secret first"; exit 1; }
+          test -n "$KEYSTORE_PASS" || { echo "Add the KEYSTORE_PASS secret first"; exit 1; }
+
+          KEYSTORE_PASS=$(printf '%s' "$KEYSTORE_PASS" | tr -d '\r\n')
+          printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > mle.jks
+
+          ALIAS=$(keytool -list -keystore mle.jks -storepass "$KEYSTORE_PASS" | awk -F',' '/PrivateKeyEntry/{gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
+          if [ -z "$ALIAS" ]; then
+            echo "No PrivateKeyEntry found in mle.jks. Keystore contents:"
+            keytool -list -keystore mle.jks -storepass "$KEYSTORE_PASS"
+            exit 1
+          fi
+
+          echo "Using key alias: $ALIAS"
+          printf 'keyAlias=%s\nkeyPassword=%s\nstoreFile=mle.jks\nstorePassword=%s\n' "$ALIAS" "$KEYSTORE_PASS" "$KEYSTORE_PASS" > keystore.properties
+
+      - name: Build
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MLEnhanced-test
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Publish the update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh release create "v$VERSION" app/build/outputs/apk/debug/*.apk --title "MLEnhanced $VERSION" --notes "MLEnhanced $VERSION" --latest
