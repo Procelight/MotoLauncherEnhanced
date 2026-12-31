@@ -134,8 +134,19 @@ jobs:
         run: |
           test -n "$KEYSTORE_B64" || { echo "Add the KEYSTORE_B64 secret first"; exit 1; }
           test -n "$KEYSTORE_PASS" || { echo "Add the KEYSTORE_PASS secret first"; exit 1; }
-          echo "$KEYSTORE_B64" | base64 -d > mle.jks
-          printf 'keyAlias=mle\nkeyPassword=%s\nstoreFile=mle.jks\nstorePassword=%s\n' "$KEYSTORE_PASS" "$KEYSTORE_PASS" > keystore.properties
+
+          KEYSTORE_PASS=$(printf '%s' "$KEYSTORE_PASS" | tr -d '\r\n')
+          printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > mle.jks
+
+          ALIAS=$(keytool -list -keystore mle.jks -storepass "$KEYSTORE_PASS" | awk -F',' '/PrivateKeyEntry/{gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1; exit}')
+          if [ -z "$ALIAS" ]; then
+            echo "No PrivateKeyEntry found in mle.jks. Keystore contents:"
+            keytool -list -keystore mle.jks -storepass "$KEYSTORE_PASS"
+            exit 1
+          fi
+
+          echo "Using key alias: $ALIAS"
+          printf 'keyAlias=%s\nkeyPassword=%s\nstoreFile=mle.jks\nstorePassword=%s\n' "$ALIAS" "$KEYSTORE_PASS" "$KEYSTORE_PASS" > keystore.properties
 
       - name: Build
         run: chmod +x gradlew && ./gradlew assembleDebug
