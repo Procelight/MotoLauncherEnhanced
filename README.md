@@ -1,256 +1,251 @@
-"Moto Launcher Enhanced" (mlenhanced-icon.png)
+<div align="center"><img src="./mlenhanced-icon.png" alt="Moto Launcher Enhanced" width="160" />Moto Launcher Enhanced
 
-Moto Launcher Enhanced
+Enhance your Motorola Launcher experience.
 
-<p align="center">
-  <strong>Enhance your Motorola launcher experience.</strong>
-</p><p align="center">
-  An Xposed module designed to unlock additional customization, visual enhancements and advanced functionality in Motorola Launcher.
-</p><p align="center">
-  <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=for-the-badge&logo=android" alt="Android 12+">
-  <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge" alt="GPL 3.0">
-  <img src="https://img.shields.io/badge/Developer-Procelight-purple?style=for-the-badge" alt="Procelight">
-</p>---
+Maintained by Procelight
+Part of Tech Prinslit
+
+""GitHub Downloads" (https://img.shields.io/github/downloads/Procelight/MotoLauncherEnhanced/total?style=for-the-badge&logo=github&label=Downloads)" (https://github.com/Procelight/MotoLauncherEnhanced/releases)
+""GitHub Repo Size" (https://img.shields.io/github/repo-size/Procelight/MotoLauncherEnhanced?style=for-the-badge&logo=github&label=Repo%20Size)" (https://github.com/Procelight/MotoLauncherEnhanced)
+""Telegram" (https://img.shields.io/badge/Community-Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)" (https://t.me/procelight)
+
+</div>---
 
 About
 
-Moto Launcher Enhanced (MLE) is an Xposed-based customization project inspired by Pixel Launcher Enhanced.
+Moto Launcher Enhanced (MLE) is an Xposed-based launcher customization project focused on extending the customization capabilities of Motorola Launcher.
 
-It aims to bring additional launcher controls, personalization options and advanced functionality to Motorola Launcher without replacing the original launcher experience.
+The project aims to bring advanced launcher controls, interface adjustments, gesture customization, icon management, and additional quality-of-life features into one place.
 
-The project focuses on:
+This project is inspired by the work of Pixel Launcher Enhanced, originally developed by "Mahmud0808" (https://github.com/Mahmud0808/PixelLauncherEnhanced).
 
-- Home screen customization
-- Dock and folder personalization
-- App drawer enhancements
-- Icon customization
-- Gesture controls
-- Recent apps enhancements
-- Backup and restore
-- Advanced launcher settings
+Moto Launcher Enhanced is maintained and adapted by Procelight.
+
+«Compatibility note: Features depend on the Motorola Launcher version, Android version, and the implementation available in the installed ROM. Not every upstream feature is guaranteed to work on every Motorola device.»
 
 Features
 
-The following sections document the available customization areas and planned feature coverage. Actual availability depends on the implementation and launcher compatibility.
+<details>
+<summary><strong>Home Screen</strong></summary>- Customize home screen grid size.
+- Customize icon label visibility.
+- Adjust home screen transition effects.
+- Enable or disable endless scrolling.
+- Hide the At A Glance widget.
+- Apply a frosted-glass effect to At A Glance.
+- Apply a frosted-glass effect to the app menu.
+- Apply a frosted-glass effect to home screen options.
+- Lock home screen layout.
+- Toggle home screen layout locking.
+- Control wallpaper zoom effects.
+- Customize unlock animations.
+- Hide the status bar.
+- Hide the top shadow.
+- Enable dark status bar icons.
+- Hide the home screen page indicator.
+- Customize the page indicator appearance.
 
-1. Home Screen
+</details><details>
+<summary><strong>Dock</strong></summary>- Enable or disable the dock.
+- Hide the desktop search bar.
+- Move the search bar or pill above the dock.
+- Apply a frosted-glass effect to the dock.
+- Customize dock tint.
+- Choose floating or attached dock appearance.
+- Adjust dock margins and padding.
+- Customize dock corner radius.
+- Adjust dock icon spacing.
 
-Feature
-Home screen columns and rows
-Custom icon labels
-Page transitions
-Endless page scrolling
-Hide At A Glance
-At A Glance frosted and liquid glass
-App menu frosted and liquid glass
-Home options menu frosted and liquid glass
-Lock home screen layout
-Toggle layout lock from home screen popup
-Wallpaper zooming
-Unlock animation
-Hide status bar
-Hide top shadow
-Dark status bar icons
-Hide page indicator
-Dark page indicator
+</details><details>
+<summary><strong>Folders</strong></summary>- Customize folder grid size.
+- Open a folder by tapping its first application.
+- Enable folder cover mode.
+- Resize folders.
+- Apply a frosted-glass effect.
+- Customize folder tint.
 
-2. Dock
+</details><details>
+<summary><strong>Widgets</strong></summary>- Enable free widget resizing.
+- Apply frosted-glass effects to supported widgets.
+- Remove widget backgrounds where supported.
 
-Feature
-Disable dock
-Hide desktop search bar
-Search bar above dock icons
-Search pill above dock
-Search pill frosted and liquid glass
-Dock frosted and liquid glass
-Dock tint color
-Floating or attached dock
-Dock margin, padding and corner customization
-Dock top and bottom spacing
-Search bar frosted and liquid glass
+</details><details>
+<summary><strong>App Drawer</strong></summary>- Customize app drawer columns.
+- Adjust app drawer row multiplier.
+- Show or hide application labels.
+- Support long application names.
+- Hide applications from the app drawer.
+- Search for hidden applications.
+- Toggle hidden applications from the popup menu.
+- Customize app drawer opacity.
+- Customize scrollbar and drag handle.
+- Adjust scrolling fade effects.
+- Customize the search bar.
+- Apply a frosted-glass effect.
+- Enable quick launch.
+- Customize app drawer tabs.
+- Move tabs to the bottom.
+- Edit applications.
+- Create and manage folders.
+- Enable smart application grouping.
+- Disable the app drawer.
+- Customize swipe-up actions.
+- Arrange application icons.
+- Automatically fill icon arrangements.
 
-3. Folders
+</details><details>
+<summary><strong>Icons</strong></summary>- Support custom icon packs.
+- Configure fallback icons.
+- Support themed icon packs.
+- Customize individual application icons.
+- Customize themed application icons.
+- Use separate home screen icons.
+- Rename applications and shortcuts.
+- Customize shortcut icons.
+- Refresh icons when the theme changes.
+- Customize icon shape and size.
+- Customize icon label text.
+- Remove notification badges.
+- Enable themed icons in the app drawer.
+- Force themed icons where supported.
+- Apply frosted-glass effects to supported icon elements.
+- Customize themed icon colors.
+- Display notification dot counts.
+- Display sender pictures in notification dots where supported.
+- Hide notification dots for individual applications.
+- Add application actions to popup menus:
+  - Edit
+  - Kill
+  - Uninstall
 
-Feature
-Folder columns and rows
-Tap folder to open first app
-Folder cover mode
-Resizable folders
-Folder frosted and liquid glass
-Folder background tint
+</details><details>
+<summary><strong>Gestures</strong></summary>- Configure double-tap gestures.
+- Configure pinch gestures.
+- Configure icon swipe-up gestures.
+- Configure icon swipe-down gestures.
+- Hide the gesture indicator.
+- Hide navigation bar space where supported.
+- Keep the gesture indicator fixed.
 
-4. Widgets
+</details><details>
+<summary><strong>Recent Apps</strong></summary>- Customize supported recent apps styles.
+- Customize the Clear All button.
+- Adjust fixed button width.
+- Remove screenshot previews.
+- Disable app selection where supported.
+- Display memory information.
+- Display ZRAM information.
+- Customize recent apps background.
+- Adjust background opacity.
+- Add application actions:
+  - Kill
+  - Uninstall
+  - Lock
+- Disable live tile.
+- Customize freeform window gestures.
 
-Feature
-Free widget resizing
-Widget frosted and liquid glass
-Remove widget backgrounds
+</details><details>
+<summary><strong>Backup & Restore</strong></summary>- Back up home screen layouts.
+- Restore home screen layouts.
+- Back up app drawer layouts.
+- Restore app drawer layouts.
+- Back up supported customization settings.
+- Restore supported customization settings.
 
-5. App Drawer
+</details><details>
+<summary><strong>Advanced</strong></summary>- Prevent wallpaper dimming caused by launcher restarts.
+- Apply performance-related adjustments.
+- Use solid backgrounds in battery saver mode.
+- Disable app launch blur where supported.
+- Access developer options where supported.
+- Show the module entry in supported settings interfaces.
+- Show module controls in supported popup menus.
+- Generate debug reports for troubleshooting.
 
-Feature
-App drawer columns
-Row height multiplier
-Icon labels in app drawer
-Show long app names
-Hide apps from app drawer
-Search hidden apps
-Toggle hidden apps from home screen popup
-App drawer background opacity
-Hide scrollbar
-Hide drag handle
-Scroll fade
-Toggle app search bar
-App search bar frosted and liquid glass
-Quick launch
-App drawer tabs
-Tabs at the bottom
-Edit apps in built-in tabs
-App drawer folders
-Smart app grouping
-Disable app drawer
-Swipe-up action without app drawer
-Icon arrangement and auto fill
-
-6. Icons
-
-Feature
-Icon packs with fallback order
-Themed icon packs
-Per-app icons
-Per-app themed icons
-Separate home screen icons
-Rename apps and shortcuts
-Home screen shortcut icons
-Refresh icons on theme change
-Custom icon shape
-Custom icon size
-Custom text size
-Remove shortcut icon badge
-Themed icons
-Themed icons in app drawer
-Force themed icons
-Frosted and liquid glass icons
-Custom themed icon color
-Notification dot count
-Sender picture in notification dots
-Hide notification dots per app
-Edit app in app popup
-Kill app in app popup
-Uninstall in app popup
-
-7. Gestures
-
-Feature
-Double-tap actions
-Pinch-in and pinch-out actions
-Icon swipe-up and swipe-down actions
-Hide gesture indicator
-Hide navigation bar space
-Keep gesture indicator fixed
-
-8. Recents
-
-Feature
-Recent apps styles
-Clear all button
-Fixed button width
-Remove screenshot button
-Disable selection
-Memory information in recents
-Include ZRAM in memory information
-Memory information background
-Recents background opacity
-Kill app in recents
-Uninstall in recents
-Lock apps in recents
-Disable recents live tile
-Freeform mode gesture
-
-9. Backup & Restore
-
-Feature
-Back up home screen layout
-Restore home screen layout
-Back up app drawer layout
-Restore app drawer layout
-Back up settings
-Restore settings
-
-10. Advanced Settings
-
-Feature
-Prevent wallpaper dimming caused by restart
-Prioritize performance
-Solid backgrounds in battery saver
-Disable app launch blur
-Developer options
-Show entry in launcher settings
-Show entry in home screen popup
-Debug report
-
----
+</details>---
 
 Requirements
 
-- Android: Android 12 or newer, subject to build compatibility.
-- Launcher: Compatible Motorola Launcher installation.
-- Xposed Framework: LSPosed or another compatible Xposed implementation.
-- Root access: Required for features that use privileged operations.
+- Android 12 or newer.
+- Root access.
+- An installed and supported Xposed-compatible framework.
+- A compatible Motorola Launcher installation.
+
+Important: Some advanced actions require root access. Feature availability also depends on the launcher and system implementation.
 
 Installation
 
-1. Download the Moto Launcher Enhanced APK from the "Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases) page.
-2. Install the APK on your device.
-3. Open your Xposed manager.
-4. Enable Moto Launcher Enhanced.
-5. Select the supported Motorola Launcher process, if required.
-6. Apply the changes.
-7. Force stop and restart Motorola Launcher.
-8. Open Moto Launcher Enhanced and configure the available features.
+1. Download the latest compatible release from the "Releases page" (https://github.com/Procelight/MotoLauncherEnhanced/releases).
+2. Install and activate the module using a compatible Xposed framework manager.
+3. Enable the module for the supported Motorola Launcher process.
+4. Reboot your device if required.
+5. Open Moto Launcher Enhanced and configure the available features.
+
+If a feature does not appear or work, check compatibility with your launcher and Android version.
 
 Compatibility
 
-Compatibility depends on the following:
+Moto Launcher Enhanced is developed for Motorola Launcher environments.
 
-- Motorola Launcher package and version.
-- Android version and API level.
-- Motorola framework availability.
-- Xposed implementation.
-- Device-specific launcher modifications.
+Compatibility can vary depending on:
 
-Some features may require additional system permissions or root access.
+- Motorola Launcher version.
+- Android version.
+- Motorola system components.
+- ROM implementation.
+- Installed Xposed framework.
 
-Not every feature is guaranteed to work on every Motorola device or custom ROM.
+The presence of a feature in this README does not guarantee that it is available on every device or software version.
 
-Updates
+Troubleshooting
 
-Project updates and new builds will be published through GitHub.
+If you experience problems:
 
-- "GitHub Repository" (https://github.com/Procelight/MotoLauncherEnhanced)
-- "GitHub Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases)
-- "Report an Issue" (https://github.com/Procelight/MotoLauncherEnhanced/issues)
+1. Confirm that the module is activated.
+2. Confirm that the correct launcher process is selected.
+3. Check whether your launcher version is supported.
+4. Restart the launcher or reboot the device.
+5. Collect a debug report if the issue continues.
+6. Open an issue with the relevant logs and details.
 
-Credits
+Please include your Android version, device model, launcher version, and a clear description of the issue.
 
-- Procelight — Project development and maintenance.
-- Tech Prinslit — Project identity and presentation.
-- Mahmud0808 / DrDisagree — Original Pixel Launcher Enhanced project and upstream inspiration.
+Development & Contributions
 
-Moto Launcher Enhanced is an independently maintained project and is not an official Motorola product.
+Contributions, bug reports, and compatibility feedback are welcome.
+
+Before submitting changes:
+
+- Keep changes focused and clearly documented.
+- Test modifications on a compatible environment.
+- Include relevant logs for bug fixes.
+- Avoid submitting unrelated changes.
+
+For bug reports and suggestions, use the repository's "Issues" (https://github.com/Procelight/MotoLauncherEnhanced/issues) section.
+
+Credits & Acknowledgements
+
+Moto Launcher Enhanced is inspired by and builds upon ideas and work from the following project:
+
+- "Pixel Launcher Enhanced" (https://github.com/Mahmud0808/PixelLauncherEnhanced) — Original upstream project by Mahmud0808.
+- Procelight — Moto Launcher Enhanced maintainer and project adaptations.
+- Tech Prinslit — Project branding.
+
+All original upstream work remains credited to its respective author. Please refer to the upstream repository and applicable license for original project terms.
 
 License
 
-Moto Launcher Enhanced is licensed under the GNU General Public License v3.0 (GPL-3.0).
+This project follows the licensing terms specified in its repository's "LICENSE" file.
 
-See the "LICENSE" (LICENSE) file for complete license information.
+Upstream components and contributions remain subject to their respective original licenses.
 
 ---
 
-<p align="center">
-  <strong>Moto Launcher Enhanced</strong>
-  <br>
-  Developed with care by Procelight.
-  <br><br>
-  <i>Enhance your Motorola experience.</i>
-</p>
+<div align="center">Moto Launcher Enhanced
+
+Made and maintained by Procelight
+
+Tech Prinslit
+
+"GitHub Repository" (https://github.com/Procelight/MotoLauncherEnhanced) · "Issues" (https://github.com/Procelight/MotoLauncherEnhanced/issues) · "Releases" (https://github.com/Procelight/MotoLauncherEnhanced/releases)
+
+</div>
