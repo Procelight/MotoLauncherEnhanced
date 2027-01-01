@@ -92,10 +92,10 @@ class DashboardHeroPreference(context: Context, attrs: AttributeSet?) : Preferen
                 setOnClickListener { HookCheckPreference.showHelp(context) }
             }
         }
-        root.findViewById<TextView>(R.id.launcher_name).setTextColor(content)
-        root.findViewById<TextView>(R.id.launcher_version).setTextColor(content)
-        root.findViewById<TextView>(R.id.status_detail).setTextColor(secondary)
-        if (!active) root.findViewById<TextView>(R.id.status_text).setTextColor(content)
+        root.findViewById<TextView>(R.id.launcher_name).setTextColor(android.graphics.Color.WHITE)
+        root.findViewById<TextView>(R.id.launcher_version).setTextColor(android.graphics.Color.WHITE)
+        root.findViewById<TextView>(R.id.status_detail).setTextColor(android.graphics.Color.WHITE)
+        if (!active) root.findViewById<TextView>(R.id.status_text).setTextColor(android.graphics.Color.WHITE)
         root.findViewById<LauncherPreviewView>(R.id.launcher_preview).alpha = if (active) 1f else INACTIVE_PREVIEW_ALPHA
 
         root.findViewById<MaterialButton>(R.id.restart_button).apply {

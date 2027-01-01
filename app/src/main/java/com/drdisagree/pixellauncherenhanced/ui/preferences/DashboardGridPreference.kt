@@ -88,27 +88,9 @@ class DashboardGridPreference(context: Context, attrs: AttributeSet?) : Preferen
 
     private fun buildDashboard(grid: LinearLayout) {
         val gap = dpToPx(GAP_DP)
-        val short = dpToPx(SHORT_TILE_DP)
-
-        grid.addView(featuredTile(grid, home))
-
-        val middle = row(grid, gap)
-        middle.addView(tallTile(grid, icons, short * 2 + gap, Tone.TERTIARY), weighted(0, ViewGroup.LayoutParams.MATCH_PARENT))
-        val stack = LinearLayout(grid.context).apply { orientation = LinearLayout.VERTICAL }
-        stack.addView(compactTile(grid, drawer, short, Tone.SECONDARY), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        stack.addView(compactTile(grid, dock, short, Tone.SECONDARY), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { topMargin = gap })
-        middle.addView(stack, weighted(gap, ViewGroup.LayoutParams.MATCH_PARENT))
-        grid.addView(middle)
-
-        val third = row(grid, gap)
-        third.addView(compactTile(grid, folders, short), weighted(0, ViewGroup.LayoutParams.MATCH_PARENT))
-        third.addView(compactTile(grid, widgets, short), weighted(gap, ViewGroup.LayoutParams.MATCH_PARENT))
-        grid.addView(third)
-
-        val fourth = row(grid, gap)
-        fourth.addView(compactTile(grid, gestures, short), weighted(0, ViewGroup.LayoutParams.MATCH_PARENT))
-        fourth.addView(compactTile(grid, recents, short), weighted(gap, ViewGroup.LayoutParams.MATCH_PARENT))
-        grid.addView(fourth)
+        section(grid, "Appearance", listOf(home, icons, widgets))
+        section(grid, "Organise", listOf(drawer, folders, dock))
+        section(grid, "Control", listOf(gestures, recents))
 
         grid.addView(buildUtilities(grid).apply {
             (layoutParams as LinearLayout.LayoutParams).apply {
@@ -116,6 +98,30 @@ class DashboardGridPreference(context: Context, attrs: AttributeSet?) : Preferen
                 bottomMargin = dpToPx(DASHBOARD_BOTTOM_DP)
             }
         })
+    }
+
+    private fun section(grid: LinearLayout, title: String, tiles: List<DashboardTile>) {
+        grid.addView(TextView(grid.context).apply {
+            text = title
+            textSize = 20f
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
+            setTextColor(MaterialColors.getColor(grid, MaterialR.attr.colorOnSurface))
+            setPadding(dpToPx(8), dpToPx(20), 0, dpToPx(10))
+        })
+        val big = dpToPx(28).toFloat()
+        val small = dpToPx(6).toFloat()
+        tiles.forEachIndexed { index, tile ->
+            val card = compactTile(grid, tile, dpToPx(80)) as MaterialCardView
+            val top = if (index == 0) big else small
+            val bottom = if (index == tiles.lastIndex) big else small
+            card.shapeAppearanceModel = card.shapeAppearanceModel.toBuilder()
+                .setTopLeftCornerSize(top).setTopRightCornerSize(top)
+                .setBottomLeftCornerSize(bottom).setBottomRightCornerSize(bottom)
+                .build()
+            grid.addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = if (index == 0) 0 else dpToPx(3)
+            })
+        }
     }
 
     private fun row(parent: ViewGroup, gap: Int) = LinearLayout(parent.context).apply {
